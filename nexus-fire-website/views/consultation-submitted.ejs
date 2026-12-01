@@ -1,0 +1,77 @@
+<%- include('partials/page-head', { company, title, description: 'Your consultation request has been received.' }) %>
+<%- include('partials/header', { company, currentPage: activePage }) %>
+<%
+  const requestedServices = Array.isArray(submission.services) ? submission.services : [];
+%>
+<main>
+  <section class="page-intro consultation-page-intro">
+    <div class="container">
+      <p class="section-label">REQUEST RECEIVED</p>
+      <h1>Consultation Request Submitted</h1>
+      <p>Thank you. Our consultancy team will review your workplace profile and respond within 1 business day.</p>
+    </div>
+  </section>
+
+  <section class="consultation-receipt-section">
+    <div class="container">
+      <article class="consultation-receipt" aria-labelledby="receipt-heading">
+        <div class="consultation-receipt-top">
+          <div class="receipt-status"><span aria-hidden="true">&#10003;</span> Request received</div>
+          <div class="receipt-meta">
+            <p><span>Reference ID</span><strong><%= submission.refId %></strong></p>
+            <p><span>Submitted on</span><strong><%= submission.submittedAt %></strong></p>
+          </div>
+        </div>
+
+        <h2 id="receipt-heading">Your consultation summary</h2>
+
+        <section class="receipt-section" aria-labelledby="receipt-premise-heading">
+          <h3 id="receipt-premise-heading"><span>01</span> Premise &amp; Team Profile</h3>
+          <dl class="receipt-details">
+            <div><dt>Sector / Premise Type</dt><dd><%= submission.premiseType %></dd></div>
+            <div><dt>Estimated Staff / Wardens</dt><dd><%= submission.groupSize %></dd></div>
+            <div><dt>Building / Site Location</dt><dd><%= submission.siteLocation || 'Not specified' %></dd></div>
+          </dl>
+        </section>
+
+        <section class="receipt-section" aria-labelledby="receipt-services-heading">
+          <h3 id="receipt-services-heading"><span>02</span> Requested Solutions</h3>
+          <% if (requestedServices.length) { %>
+            <ul class="receipt-service-list">
+              <% requestedServices.forEach((service) => { %>
+                <li><%= service %></li>
+              <% }) %>
+            </ul>
+          <% } else { %>
+            <p class="receipt-value">No solutions specified.</p>
+          <% } %>
+          <p class="receipt-walkthrough"><strong>On-site walkthrough:</strong> <%= submission.walkthroughRequested ? 'Requested' : 'Not requested' %></p>
+        </section>
+
+        <section class="receipt-section" aria-labelledby="receipt-contact-heading">
+          <h3 id="receipt-contact-heading"><span>03</span> Timeline &amp; Point of Contact</h3>
+          <dl class="receipt-details">
+            <div><dt>Target Timeframe</dt><dd><%= submission.timeframe %></dd></div>
+            <div><dt>Full Name</dt><dd><%= submission.fullName %></dd></div>
+            <div><dt>Company / MCST Name</dt><dd><%= submission.companyName %></dd></div>
+            <div><dt>Work Email</dt><dd><%= submission.email %></dd></div>
+            <div><dt>Contact Number</dt><dd><%= submission.phone %></dd></div>
+            <% if (submission.notes) { %>
+              <div class="receipt-notes"><dt>Additional Notes</dt><dd><%= submission.notes %></dd></div>
+            <% } %>
+          </dl>
+        </section>
+
+        <div class="consultation-receipt-actions">
+          <a class="button button-primary" href="/">Return to Home <span aria-hidden="true">→</span></a>
+          <a class="receipt-secondary-link" href="/consultation">Submit another consultation request</a>
+        </div>
+        <p class="receipt-contact-note">Need to amend any details? Email <a href="mailto:info@nexusfire.sg">info@nexusfire.sg</a>.</p>
+      </article>
+    </div>
+  </section>
+</main>
+<%- include('partials/footer', { company, services }) %>
+<script src="/js/main.js" defer></script>
+</body>
+</html>

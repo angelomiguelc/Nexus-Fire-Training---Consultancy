@@ -1,0 +1,62 @@
+<%- include('partials/page-head', { company, title: 'Our Core Services', description: company.servicesIntro }) %>
+<%- include('partials/header', { company, currentPage }) %>
+<%
+  const servicePhotos = {
+    '01': { file: 'service-fire.jpg', alt: 'Fire safety training in a workplace' },
+    '02': { file: 'service-firstaid.jpg', alt: 'First aid training and CPR practice' },
+    '03': { file: 'service-consultancy.jpg', alt: 'Fire safety consultancy at a commercial building' },
+    '04': { file: 'service-drills.jpg', alt: 'A workplace team taking part in an emergency drill' }
+  };
+%>
+<main>
+  <section class="page-intro">
+    <div class="container">
+      <p class="section-label">Services</p>
+      <h1 class="reveal reveal-up">Our Core Services</h1>
+      <p class="reveal reveal-up"><%= company.servicesIntro %></p>
+    </div>
+  </section>
+
+  <% services.forEach((service, index) => { %>
+    <section class="service-row service-row-<%= index %>">
+      <div class="container service-block" id="service-<%= service.number %>">
+        <div class="service-photo photo-reveal reveal reveal-up">
+          <span class="service-photo-fallback" aria-hidden="true"><%= service.title %></span>
+          <img class="parallax-img" src="/images/<%= servicePhotos[service.number].file %>" alt="<%= servicePhotos[service.number].alt %>">
+        </div>
+        <div class="service-content reveal reveal-up">
+          <div class="service-header-meta">
+            <p class="service-number"><%= service.number %></p>
+            <p class="service-kicker">What We Do</p>
+          </div>
+          <h2><%= service.title %></h2>
+          <p class="service-summary"><%= service.summary %></p>
+          <p class="service-description"><%= service.description %></p>
+          <div class="service-detail-grid">
+            <section>
+              <h3>Our Core Solutions</h3>
+              <ul class="service-details">
+                <% service.details.forEach((detail) => { %><li><%= detail %></li><% }) %>
+              </ul>
+            </section>
+            <section>
+              <h3>Key Benefits</h3>
+              <ul class="service-details">
+                <% service.benefits.forEach((benefit) => { %><li><%= benefit %></li><% }) %>
+              </ul>
+            </section>
+          </div>
+          <section class="example-application">
+            <h3>Example Application</h3>
+            <p><%= service.example %></p>
+          </section>
+          <a class="text-link" href="/consultation">Enquire about this service <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+  <% }) %>
+</main>
+<%- include('partials/footer', { company, services }) %>
+<script src="/js/main.js" defer></script>
+</body>
+</html>

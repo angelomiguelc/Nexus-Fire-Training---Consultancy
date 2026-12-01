@@ -1,0 +1,190 @@
+<%- include('partials/page-head', { company, title: 'Request a Consultation', description: 'Share your workplace profile and readiness goals so our team can prepare a tailored walkthrough or training proposal.' }) %>
+<%- include('partials/header', { company, currentPage }) %>
+<%
+  const fieldErrorData = locals.fieldErrors || {};
+  const serviceDescriptions = {
+    '01': 'Awareness, evacuation and fire warden roles',
+    '02': 'Workplace first aid, CPR and AED familiarisation',
+    '03': 'Site walkthrough, risk and ERP review',
+    '04': 'Evacuation drill or tabletop exercise'
+  };
+%>
+<main>
+  <section class="page-intro consultation-page-intro">
+    <div class="container">
+      <p class="section-label">SITE &amp; TRAINING ASSESSMENT</p>
+      <h1 class="reveal reveal-up">Request a Consultation</h1>
+      <p class="reveal reveal-up">Share your workplace profile and readiness goals so our team can prepare a tailored walkthrough or training proposal.</p>
+    </div>
+  </section>
+
+  <section class="section consultation-section">
+    <div class="container consultation-container">
+      <% if (submitted) { %>
+        <div class="consultation-confirmation" role="status">
+          <strong>Consultation request received</strong>
+          <span>Our team will review your site and training requirements and respond within 1 business day.</span>
+        </div>
+      <% } %>
+      <% if (errors.length) { %>
+        <div class="alert alert-error" role="alert">
+          <strong>Please review your consultation details:</strong>
+          <ul><% errors.forEach((error) => { %><li><%= error %></li><% }) %></ul>
+        </div>
+      <% } %>
+
+      <form id="consultationForm" class="consultation-form inquiry-form" action="/consultation" method="POST" novalidate data-consultation-wizard data-current-step="<%= formStep %>">
+        <div class="consultation-sending-overlay" data-consultation-sending-overlay role="status" aria-live="polite" aria-hidden="true" hidden>
+          <div class="consultation-sending-card">
+            <span class="consultation-spinner" aria-hidden="true"></span>
+            <strong>Sending your consultation scope...</strong>
+            <span>Preparing your site and training summary</span>
+          </div>
+        </div>
+        <ol class="consultation-progress" aria-label="Consultation request steps">
+          <li class="<%= formStep === 1 ? 'is-active' : formStep > 1 ? 'is-complete' : '' %>" data-consultation-progress="1" <%= formStep === 1 ? 'aria-current="step"' : '' %>>
+            <span class="consultation-progress-number">01</span>
+            <span class="consultation-progress-label">Premise &amp; Team</span>
+          </li>
+          <li class="<%= formStep === 2 ? 'is-active' : formStep > 2 ? 'is-complete' : '' %>" data-consultation-progress="2" <%= formStep === 2 ? 'aria-current="step"' : '' %>>
+            <span class="consultation-progress-number">02</span>
+            <span class="consultation-progress-label">Services Needed</span>
+          </li>
+          <li class="<%= formStep === 3 ? 'is-active' : '' %>" data-consultation-progress="3" <%= formStep === 3 ? 'aria-current="step"' : '' %>>
+            <span class="consultation-progress-number">03</span>
+            <span class="consultation-progress-label">Schedule &amp; Contact</span>
+          </li>
+        </ol>
+
+        <fieldset class="consultation-step" data-consultation-step="1" <%= formStep !== 1 ? 'hidden' : '' %>>
+          <legend tabindex="-1">Premise &amp; Team Profile</legend>
+          <p class="consultation-step-intro">Tell us about the workplace and the people you want to prepare.</p>
+
+          <div class="consultation-field-group">
+            <span class="field-label">Premise / Sector type <span>*</span></span>
+            <div class="consultation-choice-grid sector-choice-grid" role="group" aria-label="Premise or sector type" data-field-group="premise" aria-describedby="premise-error" <%= fieldErrorData.premise ? 'aria-invalid="true"' : '' %>>
+              <label class="consultation-choice-card<%= formData.premise === 'Commercial Office' ? ' is-selected' : '' %>">
+                <input type="radio" name="premise" value="Commercial Office" required <%= formData.premise === 'Commercial Office' ? 'checked' : '' %>>
+                <span class="consultation-choice-copy"><strong>Commercial Office</strong></span>
+              </label>
+              <label class="consultation-choice-card<%= formData.premise === 'MCST / Property Management' ? ' is-selected' : '' %>">
+                <input type="radio" name="premise" value="MCST / Property Management" <%= formData.premise === 'MCST / Property Management' ? 'checked' : '' %>>
+                <span class="consultation-choice-copy"><strong>MCST / Property Management</strong></span>
+              </label>
+              <label class="consultation-choice-card<%= formData.premise === 'Industrial / Warehouse' ? ' is-selected' : '' %>">
+                <input type="radio" name="premise" value="Industrial / Warehouse" <%= formData.premise === 'Industrial / Warehouse' ? 'checked' : '' %>>
+                <span class="consultation-choice-copy"><strong>Industrial / Warehouse</strong></span>
+              </label>
+              <label class="consultation-choice-card<%= formData.premise === 'School / Institution' ? ' is-selected' : '' %>">
+                <input type="radio" name="premise" value="School / Institution" <%= formData.premise === 'School / Institution' ? 'checked' : '' %>>
+                <span class="consultation-choice-copy"><strong>School / Institution</strong></span>
+              </label>
+              <label class="consultation-choice-card<%= formData.premise === 'Hospitality / Retail' ? ' is-selected' : '' %>">
+                <input type="radio" name="premise" value="Hospitality / Retail" <%= formData.premise === 'Hospitality / Retail' ? 'checked' : '' %>>
+                <span class="consultation-choice-copy"><strong>Hospitality / Retail</strong></span>
+              </label>
+              <label class="consultation-choice-card<%= formData.premise === 'Other / Multi-Site Facility' ? ' is-selected' : '' %>">
+                <input type="radio" name="premise" value="Other / Multi-Site Facility" <%= formData.premise === 'Other / Multi-Site Facility' ? 'checked' : '' %>>
+                <span class="consultation-choice-copy"><strong>Other / Multi-Site Facility</strong></span>
+              </label>
+            </div>
+            <p class="field-error" id="premise-error" data-field-error="premise" role="alert" <%= fieldErrorData.premise ? '' : 'hidden' %>><%= fieldErrorData.premise || '' %></p>
+          </div>
+
+          <div class="consultation-field-group">
+            <label for="team-size"><span class="field-label">Estimated number of staff / fire wardens <span>*</span></span>
+              <select id="team-size" name="teamSize" aria-describedby="team-size-error" <%= fieldErrorData.teamSize ? 'aria-invalid="true"' : '' %> required>
+                <option value="" disabled <%= formData.teamSize ? '' : 'selected' %>>Select an estimated group size</option>
+                <option value="1–20" <%= formData.teamSize === '1–20' ? 'selected' : '' %>>1–20</option>
+                <option value="21–50" <%= formData.teamSize === '21–50' ? 'selected' : '' %>>21–50</option>
+                <option value="51–150" <%= formData.teamSize === '51–150' ? 'selected' : '' %>>51–150</option>
+                <option value="150+" <%= formData.teamSize === '150+' ? 'selected' : '' %>>150+</option>
+              </select>
+            </label>
+            <p class="field-error" id="team-size-error" data-field-error="teamSize" role="alert" <%= fieldErrorData.teamSize ? '' : 'hidden' %>><%= fieldErrorData.teamSize || '' %></p>
+          </div>
+
+          <label for="site-name"><span class="field-label">Building / Site Name or Area in Singapore <span class="field-optional">(optional)</span></span>
+            <input id="site-name" name="site" type="text" autocomplete="off" value="<%= formData.site || '' %>" placeholder="e.g. One-north, Jurong East">
+          </label>
+
+          <div class="consultation-actions consultation-actions-end">
+            <button class="button button-primary" type="button" data-consultation-next>Next <span aria-hidden="true">→</span></button>
+          </div>
+        </fieldset>
+
+        <fieldset class="consultation-step" data-consultation-step="2" <%= formStep !== 2 ? 'hidden' : '' %>>
+          <legend tabindex="-1">Solutions Required</legend>
+          <p class="consultation-step-intro">Select all the areas where you would like Nexus Fire to support your team.</p>
+
+          <div class="consultation-choice-grid service-choice-grid" role="group" aria-label="Solutions required" data-consultation-service-group data-field-group="services" aria-describedby="service-selection-error" <%= fieldErrorData.services ? 'aria-invalid="true"' : '' %>>
+            <% services.forEach((service) => { %>
+              <label class="consultation-choice-card service-choice-card<%= Array.isArray(formData.services) && formData.services.includes(service.title) ? ' is-selected' : '' %>">
+                <input type="checkbox" name="services" value="<%= service.title %>" <%= Array.isArray(formData.services) && formData.services.includes(service.title) ? 'checked' : '' %>>
+                <span class="consultation-choice-copy">
+                  <strong><%= service.number %> <%= service.title %></strong>
+                  <span><%= serviceDescriptions[service.number] %></span>
+                </span>
+              </label>
+            <% }) %>
+          </div>
+          <p class="field-error" id="service-selection-error" data-field-error="services" role="alert" <%= fieldErrorData.services ? '' : 'hidden' %>><%= fieldErrorData.services || '' %></p>
+
+          <label class="consultation-choice-card walkthrough-choice<%= formData.walkthrough ? ' is-selected' : '' %>">
+            <input type="checkbox" name="walkthrough" value="yes" <%= formData.walkthrough ? 'checked' : '' %>>
+            <span class="consultation-choice-copy"><strong>I would like to schedule an on-site walkthrough first</strong></span>
+          </label>
+
+          <div class="consultation-actions">
+            <button class="button button-outline" type="button" data-consultation-back><span aria-hidden="true">←</span> Back</button>
+            <button class="button button-primary" type="button" data-consultation-next>Next <span aria-hidden="true">→</span></button>
+          </div>
+        </fieldset>
+
+        <fieldset class="consultation-step" data-consultation-step="3" <%= formStep !== 3 ? 'hidden' : '' %>>
+          <legend tabindex="-1">Schedule &amp; Point of Contact</legend>
+          <p class="consultation-step-intro">Let us know your preferred timing and who we should contact about next steps.</p>
+
+          <label for="timeframe"><span class="field-label">Target timeframe <span>*</span></span>
+            <select id="timeframe" name="timeframe" aria-describedby="timeframe-error" <%= fieldErrorData.timeframe ? 'aria-invalid="true"' : '' %> required>
+              <option value="" disabled <%= formData.timeframe ? '' : 'selected' %>>Select a target timeframe</option>
+              <option value="Within 2 weeks" <%= formData.timeframe === 'Within 2 weeks' ? 'selected' : '' %>>Within 2 weeks</option>
+              <option value="1–2 months" <%= formData.timeframe === '1–2 months' ? 'selected' : '' %>>1–2 months</option>
+              <option value="3+ months / Annual planning" <%= formData.timeframe === '3+ months / Annual planning' ? 'selected' : '' %>>3+ months / Annual planning</option>
+            </select>
+          </label>
+          <p class="field-error" id="timeframe-error" data-field-error="timeframe" role="alert" <%= fieldErrorData.timeframe ? '' : 'hidden' %>><%= fieldErrorData.timeframe || '' %></p>
+
+          <div class="form-row">
+            <label for="full-name"><span class="field-label">Full Name <span>*</span></span><input id="full-name" name="fullName" type="text" autocomplete="name" aria-describedby="full-name-error" <%= fieldErrorData.fullName ? 'aria-invalid="true"' : '' %> minlength="2" maxlength="100" required value="<%= formData.fullName || '' %>"><span class="field-error" id="full-name-error" data-field-error="fullName" role="alert" <%= fieldErrorData.fullName ? '' : 'hidden' %>><%= fieldErrorData.fullName || '' %></span></label>
+            <label for="company-name"><span class="field-label">Company / MCST Name <span>*</span></span><input id="company-name" name="companyName" type="text" autocomplete="organization" aria-describedby="company-name-error" <%= fieldErrorData.companyName ? 'aria-invalid="true"' : '' %> minlength="2" maxlength="150" required value="<%= formData.companyName || '' %>"><span class="field-error" id="company-name-error" data-field-error="companyName" role="alert" <%= fieldErrorData.companyName ? '' : 'hidden' %>><%= fieldErrorData.companyName || '' %></span></label>
+          </div>
+          <div class="form-row">
+            <label for="work-email"><span class="field-label">Work Email <span>*</span></span><input id="work-email" name="email" type="email" autocomplete="email" aria-describedby="work-email-error" <%= fieldErrorData.email ? 'aria-invalid="true"' : '' %> maxlength="254" required value="<%= formData.email || '' %>"><span class="field-error" id="work-email-error" data-field-error="email" role="alert" <%= fieldErrorData.email ? '' : 'hidden' %>><%= fieldErrorData.email || '' %></span></label>
+            <label for="contact-number"><span class="field-label">Contact Number <span>*</span></span><input id="contact-number" name="phone" type="tel" inputmode="tel" autocomplete="tel" aria-describedby="contact-number-error" <%= fieldErrorData.phone ? 'aria-invalid="true"' : '' %> pattern="(?:\+?65[\s-]?)?[689][0-9]{3}[\s-]?[0-9]{4}" maxlength="16" placeholder="e.g. 91234567 or +65 91234567" title="Enter a valid 8-digit Singapore number beginning with 6, 8 or 9, optionally with 65" required value="<%= formData.phone || '' %>"><span class="field-error" id="contact-number-error" data-field-error="phone" role="alert" <%= fieldErrorData.phone ? '' : 'hidden' %>><%= fieldErrorData.phone || '' %></span></label>
+          </div>
+          <label for="consultation-notes"><span class="field-label">Additional Notes <span class="field-optional">(optional)</span></span>
+            <textarea id="consultation-notes" name="notes" rows="4" placeholder="e.g. existing fire certificate renewal or upcoming drill date"><%= formData.notes || '' %></textarea>
+          </label>
+
+          <div class="consultation-actions">
+            <button class="button button-outline" type="button" data-consultation-back><span aria-hidden="true">←</span> Back</button>
+            <button class="button button-primary form-submit" type="submit" data-consultation-submit>
+              <span data-submit-label>Submit Consultation Request</span>
+              <span class="consultation-button-spinner" data-submit-spinner aria-hidden="true" hidden></span>
+              <span data-submit-arrow aria-hidden="true">→</span>
+            </button>
+          </div>
+        </fieldset>
+      </form>
+
+      <noscript>
+        <p class="consultation-noscript">This interactive form requires JavaScript. You can also email <a href="mailto:<%= company.email %>"><%= company.email %></a> and we will respond within 1 business day.</p>
+      </noscript>
+    </div>
+  </section>
+</main>
+<%- include('partials/footer', { company, services }) %>
+<script src="/js/main.js" defer></script>
+</body>
+</html>

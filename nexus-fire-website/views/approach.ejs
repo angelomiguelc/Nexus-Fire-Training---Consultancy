@@ -1,0 +1,64 @@
+<%- include('partials/page-head', { company, title: 'Our Delivery Approach', description: company.approachIntro }) %>
+<%- include('partials/header', { company, currentPage }) %>
+<main>
+  <section class="page-intro">
+    <div class="container">
+      <p class="section-label">Our Delivery Approach</p>
+      <h1 class="reveal reveal-up">Our Delivery Approach</h1>
+      <p class="reveal reveal-up"><%= company.approachIntro %></p>
+    </div>
+  </section>
+
+  <section class="section approach-section">
+    <div class="container">
+      <div class="approach-selector" data-approach-selector>
+        <div class="approach-progress" aria-hidden="true"><span class="approach-progress-fill"></span></div>
+        <div class="approach-grid" role="group" aria-label="Select a delivery approach step">
+          <% approach.forEach((step, index) => { %>
+            <button class="approach-step reveal reveal-stagger<%= index === 0 ? ' is-active' : '' %>" type="button" aria-pressed="<%= index === 0 %>" data-approach-step="<%= index %>">
+              <span class="step-number"><%= step.number %></span>
+              <span class="approach-step-title"><%= step.title %></span>
+              <span class="approach-step-description"><%= step.description %></span>
+            </button>
+          <% }) %>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section approach-site-section">
+    <div class="container about-intro-layout">
+      <figure class="about-profile-photo approach-site-photo photo-reveal reveal reveal-up">
+        <img src="/images/approach-site-support.jpg" alt="Safety professional documenting a workplace site review">
+      </figure>
+      <div class="reveal reveal-up">
+        <h2>Site-based support</h2>
+        <p><%= company.serviceOverview %></p>
+        <p class="profile-positioning"><%= company.positioning %></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section approach-detail-section">
+    <div class="container approach-detail-grid">
+      <div class="reveal reveal-up">
+        <h2>Why Choose Nexus</h2>
+        <p><%= company.whyChooseIntro %></p>
+        <ul class="plain-list">
+          <% reasons.forEach((reason) => { %><li><%= reason %></li><% }) %>
+        </ul>
+      </div>
+      <div class="reveal reveal-up">
+        <h2>Who We Serve</h2>
+        <p><%= company.audienceIntro %></p>
+        <ul class="plain-list">
+          <% sectors.forEach((sector) => { %><li><%= sector %></li><% }) %>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+<%- include('partials/footer', { company, services }) %>
+<script src="/js/main.js" defer></script>
+</body>
+</html>

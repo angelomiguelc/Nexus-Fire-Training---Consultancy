@@ -1,0 +1,139 @@
+<%- include('partials/page-head', { company, title: 'Practical Safety and Emergency Readiness', description: company.homeIntro }) %>
+<%- include('partials/header', { company, currentPage }) %>
+<main>
+  <section class="home-hero">
+    <div class="home-cover-photos" aria-hidden="true">
+      <figure class="home-cover-photo home-cover-photo-fire photo-reveal reveal reveal-up">
+        <img class="parallax-img" src="/images/deck-fire-training.jpg" alt="">
+      </figure>
+      <figure class="home-cover-photo home-cover-photo-firstaid photo-reveal reveal reveal-up">
+        <img class="parallax-img" src="/images/deck-teamwork.jpg" alt="">
+      </figure>
+    </div>
+    <div class="container home-cover-content">
+      <div class="home-cover-panel hero-card">
+        <p class="home-cover-eyebrow hero-reveal">Singapore Fire Safety &amp; Emergency Readiness</p>
+        <h1 class="hero-reveal">Practical Safety &amp; Emergency Readiness Partner</h1>
+        <p class="hero-tagline hero-reveal"><%= company.tagline %></p>
+        <p class="hero-description"><%= company.homeIntro %></p>
+        <div class="hero-actions hero-reveal">
+          <a class="button button-primary" href="/services">Explore our services</a>
+          <a class="button button-outline" href="/consultation">Book a site consultation</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section home-sectors">
+    <div class="container">
+      <h2 class="reveal reveal-up">Who We Serve</h2>
+      <ul class="home-sector-strip">
+      <% company.homeSectors.forEach((sector) => { %><li class="reveal reveal-stagger"><%= sector %></li><% }) %>
+      </ul>
+    </div>
+  </section>
+
+  <%
+    const showcasePhotos = {
+      '01': { file: 'service-fire.jpg', alt: 'Fire safety training in a workplace' },
+      '02': { file: 'service-firstaid.jpg', alt: 'First aid training and CPR practice' },
+      '03': { file: 'service-consultancy.jpg', alt: 'Workplace safety team reviewing a site plan' },
+      '04': { file: 'service-drills.jpg', alt: 'Emergency assembly point sign at a workplace' }
+    };
+    const showcaseHighlights = {
+      '01': ['Workplace fire awareness', 'Evacuation procedures', 'Fire warden and extinguisher familiarisation'],
+      '02': ['Practical workplace first aid', 'CPR and AED familiarisation', 'Scenario-based training'],
+      '03': ['Site walkthroughs', 'Evacuation arrangement reviews', 'Prioritised recommendations'],
+      '04': ['Fire drill planning', 'Evacuation performance observation', 'Debriefs and corrective actions']
+    };
+  %>
+  <section class="section home-services">
+    <div class="container">
+      <div class="section-heading">
+        <h2 class="reveal reveal-up">Core Solutions</h2>
+        <a class="text-link" href="/services">View all services <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="home-solutions-showcase" data-service-showcase>
+        <div class="service-showcase-list" role="group" aria-label="Select a core service">
+          <% services.forEach((service, index) => { %>
+            <button class="service-showcase-choice reveal reveal-stagger<%= index === 0 ? ' is-active' : '' %>" type="button" aria-pressed="<%= index === 0 %>" aria-controls="service-showcase-panel-<%= service.number %>" data-service-index="<%= index %>">
+              <span class="service-showcase-number"><%= service.number %></span>
+              <span class="service-showcase-title"><%= service.title %></span>
+              <span class="service-showcase-arrow" aria-hidden="true">→</span>
+            </button>
+          <% }) %>
+        </div>
+        <div class="service-showcase-preview" aria-label="Selected service details">
+          <% services.forEach((service, index) => { %>
+            <article class="service-showcase-panel<%= index === 0 ? ' is-active' : '' %>" id="service-showcase-panel-<%= service.number %>" data-service-panel="<%= index %>" aria-hidden="<%= index !== 0 %>" <%= index !== 0 ? 'inert' : '' %>>
+              <figure class="service-showcase-photo photo-reveal reveal reveal-up">
+                <img src="/images/<%= showcasePhotos[service.number].file %>" alt="<%= showcasePhotos[service.number].alt %>">
+              </figure>
+              <div class="service-showcase-copy">
+                <p class="service-showcase-kicker">Core service <span><%= service.number %></span></p>
+                <h3><%= service.title %></h3>
+                <p class="service-showcase-summary"><%= service.summary %></p>
+                <ul>
+                  <% showcaseHighlights[service.number].forEach((highlight) => { %><li><%= highlight %></li><% }) %>
+                </ul>
+                <a class="text-link" href="/services#service-<%= service.number %>">View full scope <span aria-hidden="true">→</span></a>
+              </div>
+            </article>
+          <% }) %>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section home-approach">
+    <div class="container">
+      <div class="section-heading">
+        <h2 class="reveal reveal-up">How We Work</h2>
+        <a class="text-link" href="/approach">View our approach <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="home-approach-selector" data-approach-selector>
+        <div class="home-approach-tabs">
+          <div class="approach-progress" aria-hidden="true"><span class="approach-progress-fill"></span></div>
+          <ol class="home-approach-strip" role="group" aria-label="Select a delivery approach phase">
+            <% approach.forEach((step, index) => { %>
+              <li>
+                <button class="approach-step reveal reveal-stagger<%= index === 0 ? ' is-active' : '' %>" type="button" aria-pressed="<%= index === 0 %>" aria-controls="home-approach-detail-<%= index %>" data-approach-step="<%= index %>">
+                  <span><%= step.number %></span>
+                  <strong><%= step.title %></strong>
+                </button>
+              </li>
+            <% }) %>
+          </ol>
+        </div>
+        <div class="home-approach-details" aria-label="Selected delivery phase">
+          <% approach.forEach((step, index) => { %>
+            <article class="home-approach-detail<%= index === 0 ? ' is-active' : '' %>" id="home-approach-detail-<%= index %>" data-approach-detail="<%= index %>" aria-hidden="<%= index !== 0 %>" <%= index !== 0 ? 'inert' : '' %>>
+              <div class="home-approach-phase">
+                <p>Phase <span><%= step.number %></span> of 06</p>
+                <h3><%= step.title %></h3>
+              </div>
+              <div class="home-approach-description">
+                <p><%= step.description %></p>
+                <a class="text-link" href="/approach">Explore full delivery approach <span aria-hidden="true">→</span></a>
+              </div>
+            </article>
+          <% }) %>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="home-cta-band">
+    <div class="container home-cta-content">
+      <div>
+        <h2 class="reveal reveal-up">Facility managers and employers</h2>
+        <p class="reveal reveal-up">Book a site walkthrough or training session with Nexus Fire.</p>
+      </div>
+      <a class="button button-primary" href="/consultation">Book a site walkthrough</a>
+    </div>
+  </section>
+</main>
+<%- include('partials/footer', { company, services }) %>
+<script src="/js/main.js" defer></script>
+</body>
+</html>

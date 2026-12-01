@@ -1,0 +1,35 @@
+<footer class="site-footer">
+  <div class="container footer-main">
+    <div class="footer-brand">
+      <a class="footer-logo" href="/" aria-label="<%= company.name %> home">
+        <img src="/images/nexus-logo.png" alt="Nexus Fire Training and Consultancy Pte Ltd">
+      </a>
+      <p class="footer-company-name"><%= company.name %></p>
+      <p class="footer-tagline"><%= company.tagline %></p>
+    </div>
+    <nav class="footer-links" aria-label="Footer navigation">
+      <h2>Quick links</h2>
+      <a href="/">Home</a>
+      <a href="/about">About</a>
+      <a href="/services">Services</a>
+      <a href="/approach">Approach</a>
+      <a href="/contact">Contact</a>
+    </nav>
+    <div class="footer-links footer-services">
+      <h2>Core services</h2>
+      <% services.forEach((service) => { %>
+        <a href="/services#service-<%= service.number %>"><%= service.title %></a>
+      <% }) %>
+    </div>
+    <div class="footer-contact">
+      <h2>Contact</h2>
+      <a href="mailto:<%= company.email %>"><%= company.email %></a>
+      <p><%= company.location %> coverage</p>
+      <a class="footer-consultation" href="/consultation">Request a consultation <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p>© <%= new Date().getFullYear() %> <%= company.name %>. All rights reserved.</p>
+    <a href="/">Back to home</a>
+  </div>
+</footer>

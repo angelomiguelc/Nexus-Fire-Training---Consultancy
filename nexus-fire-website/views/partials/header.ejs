@@ -1,0 +1,42 @@
+<div id="site-preloader" class="site-preloader" aria-hidden="true">
+  <img class="site-preloader-logo" src="/images/nexus-logo.png" alt="">
+  <div class="site-preloader-progress" aria-hidden="true">
+    <span class="site-preloader-progress-fill"></span>
+  </div>
+</div>
+<script>
+  (function () {
+    try {
+      if (sessionStorage.getItem('nexusPreloaderShown') === 'true') {
+        document.getElementById('site-preloader').classList.add('preloader-hidden');
+      }
+    } catch (error) {
+      console.warn('Unable to read the preloader session state.', error);
+    }
+  })();
+</script>
+<div class="utility-bar">
+  <div class="container utility-inner">
+    <a href="mailto:<%= company.email %>"><%= company.email %></a>
+    <span><%= company.tagline %></span>
+  </div>
+</div>
+<header class="site-header">
+  <div class="container nav-container">
+    <a class="brand" href="/" aria-label="<%= company.name %> home">
+      <img class="brand-logo" src="/images/nexus-logo.png" alt="Nexus Fire Training and Consultancy Pte Ltd">
+    </a>
+    <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-navigation">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="primary-navigation" id="primary-navigation" aria-label="Main navigation">
+      <a href="/" <%- currentPage === 'home' ? 'aria-current="page"' : '' %>>Home</a>
+      <a href="/about" <%- currentPage === 'about' ? 'aria-current="page"' : '' %>>About</a>
+      <a href="/services" <%- currentPage === 'services' ? 'aria-current="page"' : '' %>>Services</a>
+      <a href="/approach" <%- currentPage === 'approach' ? 'aria-current="page"' : '' %>>Approach</a>
+      <a href="/contact" <%- currentPage === 'contact' ? 'aria-current="page"' : '' %>>Contact</a>
+      <a class="button button-primary nav-cta" href="/consultation">Request a consultation</a>
+    </nav>
+  </div>
+  <div class="scroll-progress" aria-hidden="true"><span class="scroll-progress-fill"></span></div>
+</header>

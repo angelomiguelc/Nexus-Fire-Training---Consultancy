@@ -1,0 +1,151 @@
+<%- include('partials/page-head', { company, title: 'Who We Are', description: company.description }) %>
+<%- include('partials/header', { company, currentPage }) %>
+<main>
+  <section class="page-intro about-page-intro">
+    <div class="container">
+      <p class="section-label">Company</p>
+      <h1 class="reveal reveal-up">Who We Are</h1>
+      <p class="about-subtitle reveal reveal-up">Building safer workplaces across Singapore through practical training, site consultancy, and emergency drills.</p>
+    </div>
+  </section>
+
+  <section class="section company-overview">
+    <div class="container">
+      <div class="about-intro-layout about-company-layout">
+        <article class="who-we-are reveal reveal-up">
+          <p><%= company.description %></p>
+          <p><%= company.serviceOverview %></p>
+          <p class="profile-positioning"><%= company.positioning %></p>
+        </article>
+        <figure class="about-team-photo photo-reveal reveal reveal-up">
+          <img class="parallax-img" src="/images/about-team.jpg" alt="Nexus Fire team members in an industrial workplace">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section purpose-band">
+    <div class="container">
+      <section class="purpose-section">
+        <h2 class="reveal reveal-up">Vision &amp; Mission</h2>
+        <div class="purpose-grid">
+          <article class="purpose-item reveal reveal-stagger">
+            <h3>Vision</h3>
+            <p><%= company.vision %></p>
+          </article>
+          <article class="purpose-item reveal reveal-stagger">
+            <h3>Mission</h3>
+            <p><%= company.mission %></p>
+          </article>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <section class="section values-section">
+    <div class="container">
+      <h2 class="reveal reveal-up">Our 5 Core Values</h2>
+      <div class="values-grid">
+        <% companyValues.forEach((value) => { %>
+          <article class="value-card reveal reveal-stagger">
+            <span class="value-icon" aria-hidden="true">
+              <% if (value.icon === 'shield') { %><svg viewBox="0 0 24 24"><path d="M12 3 20 7v5c0 5-3.4 8-8 9-4.6-1-8-4-8-9V7l8-4Z"/><path d="m9 12 2 2 4-4"/></svg>
+              <% } else if (value.icon === 'scale') { %><svg viewBox="0 0 24 24"><path d="M12 4v16M5 7h14M7 7l-4 7h8L7 7Zm10 0-4 7h8l-4-7ZM8 20h8"/></svg>
+              <% } else if (value.icon === 'spark') { %><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 9h8M8 12h8M8 15h5"/></svg>
+              <% } else if (value.icon === 'check') { %><svg viewBox="0 0 24 24"><path d="M12 3 20 7v5c0 5-3.4 8-8 9-4.6-1-8-4-8-9V7l8-4Z"/><path d="m8 12 2.5 2.5L16 9"/></svg>
+              <% } else { %><svg viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.5 9A7 7 0 0 1 18 6l2 6M4 12l2 6a7 7 0 0 0 12.5-3"/></svg><% } %>
+            </span>
+            <h3><%= value.title %></h3>
+            <p><%= value.description %></p>
+          </article>
+        <% }) %>
+      </div>
+    </div>
+  </section>
+
+  <section class="section audience-section">
+    <div class="container">
+      <h2 class="reveal reveal-up">Who We Serve</h2>
+      <p class="section-intro reveal reveal-up"><%= company.audienceIntro %></p>
+      <div class="audience-grid">
+        <article class="audience-item reveal reveal-stagger">
+          <div class="audience-heading">
+            <span class="audience-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M16 9h2a2 2 0 0 1 2 2v10M2 21h20"/><path d="M8 7h1m3 0h1M8 11h1m3 0h1M8 15h1m3 0h1m5-2h1m-1 4h1"/></svg>
+            </span>
+            <h3>Building &amp; Facilities Teams</h3>
+          </div>
+          <p><%= company.buildingAudience %></p>
+        </article>
+        <article class="audience-item reveal reveal-stagger">
+          <div class="audience-heading">
+            <span class="audience-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 3 20 6.5v5c0 4.5-3 7.7-8 9.5-5-1.8-8-5-8-9.5v-5L12 3Z"/><path d="M9 11a3 3 0 1 1 6 0M8 17c.7-2 2-3 4-3s3.3 1 4 3"/></svg>
+            </span>
+            <h3>Employers &amp; Operators</h3>
+          </div>
+          <p><%= company.operatorAudience %></p>
+        </article>
+      </div>
+      <ul class="sector-list">
+        <% sectors.forEach((sector) => { %><li class="reveal reveal-stagger"><%= sector %></li><% }) %>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section why-choose-section">
+    <div class="container">
+      <h2 class="reveal reveal-up">Why Choose Nexus</h2>
+      <% const reasonDescriptions = [
+        'Hands-on drills and realistic workplace scenarios rather than lecture-only sessions.',
+        "On-site walkthroughs tailored to your building's actual layout, exits, and risk profile.",
+        'Programmes customised for your industry, headcount, and operational schedule.',
+        'Building calm, coordinated first-response habits before an actual incident occurs.',
+        'Actionable post-review summaries and debrief notes with clear ownership.',
+        'Ongoing refresher training and periodic drill reviews to keep teams ready.'
+      ]; %>
+      <div class="why-choose-grid">
+        <% reasons.forEach((reason, index) => { %>
+          <article class="reveal reveal-stagger">
+            <span><%= String(index + 1).padStart(2, '0') %></span>
+            <h3><%= reason %></h3>
+            <p><%= reasonDescriptions[index] %></p>
+          </article>
+        <% }) %>
+      </div>
+    </div>
+  </section>
+
+  <section class="section goals-section">
+    <div class="container goals-layout">
+      <div class="goals-column">
+        <p class="section-label goals-eyebrow">MISSION &amp; OBJECTIVES</p>
+        <h2 class="reveal reveal-up">Our Goals</h2>
+        <p class="goals-intro"><%= company.goalsIntro %></p>
+        <ol class="goals-list">
+          <% company.goals.forEach((goal) => { %><li><%= goal.replace(/\.$/, '') %></li><% }) %>
+        </ol>
+      </div>
+      <aside class="solutions-card">
+        <div>
+          <p class="section-label solutions-eyebrow">CORE CAPABILITIES</p>
+          <h2 class="reveal reveal-up">Our Solutions</h2>
+          <ul class="solutions-list">
+            <% company.solutions.forEach((solution) => { %>
+              <li><a href="/services"><span><%= solution.replace(/\.$/, '') %></span><span class="solutions-arrow" aria-hidden="true">→</span></a></li>
+            <% }) %>
+          </ul>
+        </div>
+        <div class="solutions-card-footer">
+          <p><%= company.solutionsSummary %></p>
+          <a href="/services">View detailed services <span aria-hidden="true">→</span></a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+</main>
+<%- include('partials/footer', { company, services }) %>
+<script src="/js/main.js" defer></script>
+</body>
+</html>
