@@ -609,20 +609,22 @@ h3 { margin-bottom: 10px; font-size: 18px; letter-spacing: -.02em; }
   .approach-step.is-active { z-index: 1; border-color: var(--crimson); box-shadow: 0 8px 20px rgba(30, 32, 34, .07); transform: translateY(-2px); }
   .motion-ready .reveal, .motion-ready .reveal-up, .motion-ready .reveal-stagger {
     opacity: 0;
-    transform: translateY(28px);
+    transform: translateY(18px);
     transition: opacity .9s cubic-bezier(0.16, 1, 0.3, 1),
       transform .9s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: transform, opacity;
+    backface-visibility: hidden;
   }
   .motion-ready .reveal.is-visible, .motion-ready .reveal-up.is-visible, .motion-ready .reveal-stagger.is-visible { opacity: 1; transform: translateY(0); }
   html.motion-ready[data-scroll-dir="down"] .reveal:not(.is-visible),
   html.motion-ready[data-scroll-dir="down"] .reveal-up:not(.is-visible),
-  html.motion-ready[data-scroll-dir="down"] .reveal-stagger:not(.is-visible) { transform: translateY(28px); }
+  html.motion-ready[data-scroll-dir="down"] .reveal-stagger:not(.is-visible) { transform: translateY(18px); }
   html.motion-ready[data-scroll-dir="up"] .reveal:not(.is-visible),
   html.motion-ready[data-scroll-dir="up"] .reveal-up:not(.is-visible),
-  html.motion-ready[data-scroll-dir="up"] .reveal-stagger:not(.is-visible) { transform: translateY(-28px); }
-  .motion-ready .photo-reveal.reveal-up { transform: translateY(28px) scale(1.05); transition-duration: 1.1s; }
-  html.motion-ready[data-scroll-dir="down"] .photo-reveal.reveal-up:not(.is-visible) { transform: translateY(28px) scale(1.05); }
-  html.motion-ready[data-scroll-dir="up"] .photo-reveal.reveal-up:not(.is-visible) { transform: translateY(-28px) scale(1.05); }
+  html.motion-ready[data-scroll-dir="up"] .reveal-stagger:not(.is-visible) { transform: translateY(-18px); }
+  .motion-ready .photo-reveal.reveal-up { transform: translateY(18px) scale(1.05); transition-duration: 1.1s; }
+  html.motion-ready[data-scroll-dir="down"] .photo-reveal.reveal-up:not(.is-visible) { transform: translateY(18px) scale(1.05); }
+  html.motion-ready[data-scroll-dir="up"] .photo-reveal.reveal-up:not(.is-visible) { transform: translateY(-18px) scale(1.05); }
   .motion-ready .photo-reveal.reveal-up.is-visible { transform: translateY(0) scale(1); }
   .photo-reveal img { transition: scale .8s ease; }
   .photo-reveal:hover img { scale: 1.02; }

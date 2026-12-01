@@ -144,9 +144,22 @@ if (prefersReducedMotion || !('IntersectionObserver' in window)) {
 } else if (revealElements.length) {
   const revealObserver = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
-      entry.target.classList.toggle('is-visible', entry.isIntersecting);
+      const element = entry.target;
+      const isVisible = element.classList.contains('is-visible');
+      const isWellOutsideViewport = entry.boundingClientRect.top > window.innerHeight + 60 ||
+        entry.boundingClientRect.bottom < -60;
+      const shouldShow = entry.isIntersecting && !isVisible;
+      const shouldHide = !entry.isIntersecting && isVisible && isWellOutsideViewport;
+      if (!shouldShow && !shouldHide) return;
+
+      const now = performance.now();
+      const lastRevealTime = Number(element.dataset.lastRevealTime);
+      if (Number.isFinite(lastRevealTime) && now - lastRevealTime < 100) return;
+
+      element.classList.toggle('is-visible', shouldShow);
+      element.dataset.lastRevealTime = String(now);
     });
-  }, { threshold: 0.14, rootMargin: '0px 0px -40px 0px' });
+  }, { threshold: 0.06, rootMargin: '0px 0px 0px 0px' });
 
   revealElements.forEach((element) => revealObserver.observe(element));
   document.documentElement.classList.add('motion-ready');
