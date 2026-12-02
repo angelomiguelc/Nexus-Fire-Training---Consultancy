@@ -40,20 +40,45 @@
   </section>
 
   <section class="section approach-detail-section">
-    <div class="container approach-detail-grid">
-      <div class="reveal reveal-up">
-        <h2>Why Choose Nexus</h2>
-        <p><%= company.whyChooseIntro %></p>
-        <ul class="plain-list">
-          <% reasons.forEach((reason) => { %><li><%= reason %></li><% }) %>
-        </ul>
+    <div class="container">
+      <header class="approach-editorial-header reveal reveal-up">
+        <p class="approach-editorial-eyebrow">WHY CHOOSE NEXUS</p>
+        <h2>Your practical partner in safety and emergency readiness.</h2>
+        <p>We combine practical training, site-based insight and clear follow-up to help your people respond with confidence.</p>
+      </header>
+
+      <% const advantageDescriptions = [
+        'Hands-on learning built around real workplace risks and response tasks.',
+        'Recommendations informed by the layout, procedures and conditions of your site.',
+        'Training and consultancy scoped to your people, operations and readiness goals.',
+        'A clear focus on practical action before, during and after an emergency.',
+        'Straightforward findings, clear ownership and practical follow-up.',
+        'Continued support through reviews, refreshers and emergency practice.'
+      ]; %>
+      <div class="advantage-editorial-grid">
+        <% reasons.forEach((reason, index) => { %>
+          <article class="advantage-editorial-card">
+            <span class="advantage-editorial-index"><%= String(index + 1).padStart(2, '0') %></span>
+            <div class="advantage-editorial-copy">
+              <h3><%= reason %></h3>
+              <p><%= advantageDescriptions[index] %></p>
+            </div>
+          </article>
+        <% }) %>
       </div>
-      <div class="reveal reveal-up">
-        <h2>Who We Serve</h2>
-        <p><%= company.audienceIntro %></p>
-        <ul class="plain-list">
-          <% sectors.forEach((sector) => { %><li><%= sector %></li><% }) %>
-        </ul>
+
+      <div class="approach-sector-editorial reveal reveal-up">
+        <div class="approach-sector-editorial-copy">
+          <p class="approach-editorial-eyebrow">SECTORS WE SUPPORT</p>
+          <h2>Who We Serve</h2>
+          <p><%= company.audienceIntro %></p>
+        </div>
+        <div class="approach-sector-editorial-right">
+          <ul class="approach-sector-inline">
+            <% sectors.forEach((sector) => { %><li><%= sector %></li><% }) %>
+          </ul>
+          <a href="/consultation">Request a site consultation <span aria-hidden="true">→</span></a>
+        </div>
       </div>
     </div>
   </section>
