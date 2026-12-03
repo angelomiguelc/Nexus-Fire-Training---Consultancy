@@ -208,6 +208,18 @@ document.querySelectorAll('[data-approach-selector]').forEach((selector) => {
 
     selector.style.setProperty('--step-progress', `${((activeIndex + 1) / steps.length) * 100}%`);
 
+    const stageButtons = selector.querySelectorAll('.process-stage');
+    stageButtons.forEach((stage) => {
+      const stageIndex = Number(stage.dataset.approachStep);
+      stage.classList.toggle('is-active', stageIndex === activeIndex);
+      stage.classList.toggle('is-complete', stageIndex < activeIndex);
+      stage.setAttribute('aria-pressed', String(stageIndex === activeIndex));
+    });
+    selector.querySelectorAll('.readiness-mobile-step').forEach((step) => {
+      const stepIndex = Number(step.dataset.approachStep);
+      step.classList.toggle('is-complete', stepIndex < activeIndex);
+    });
+
     details.forEach((detail) => {
       const isActive = Number(detail.dataset.approachDetail) === activeIndex;
       detail.classList.toggle('is-active', isActive);
@@ -219,10 +231,18 @@ document.querySelectorAll('[data-approach-selector]').forEach((selector) => {
   steps.forEach((step) => {
     const activate = () => activateStep(Number(step.dataset.approachStep));
     step.addEventListener('click', activate);
+    step.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        activate();
+      }
+    });
     step.addEventListener('pointerenter', (event) => {
       if (event.pointerType !== 'touch') activate();
     });
   });
+
+  activateStep(0);
 });
 
 document.querySelectorAll('[data-consultation-wizard]').forEach((form) => {

@@ -30,10 +30,12 @@
         <h2 class="reveal reveal-up">Vision &amp; Mission</h2>
         <div class="purpose-grid">
           <article class="purpose-item reveal reveal-stagger">
+            <p class="purpose-eyebrow">OUR VISION</p>
             <h3>Vision</h3>
             <p><%= company.vision %></p>
           </article>
           <article class="purpose-item reveal reveal-stagger">
+            <p class="purpose-eyebrow">OUR MISSION</p>
             <h3>Mission</h3>
             <p><%= company.mission %></p>
           </article>
@@ -46,15 +48,9 @@
     <div class="container">
       <h2 class="reveal reveal-up">Our 5 Core Values</h2>
       <div class="values-grid">
-        <% companyValues.forEach((value) => { %>
+        <% companyValues.forEach((value, index) => { %>
           <article class="value-card reveal reveal-stagger">
-            <span class="value-icon" aria-hidden="true">
-              <% if (value.icon === 'shield') { %><svg viewBox="0 0 24 24"><path d="M12 3 20 7v5c0 5-3.4 8-8 9-4.6-1-8-4-8-9V7l8-4Z"/><path d="m9 12 2 2 4-4"/></svg>
-              <% } else if (value.icon === 'scale') { %><svg viewBox="0 0 24 24"><path d="M12 4v16M5 7h14M7 7l-4 7h8L7 7Zm10 0-4 7h8l-4-7ZM8 20h8"/></svg>
-              <% } else if (value.icon === 'spark') { %><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 9h8M8 12h8M8 15h5"/></svg>
-              <% } else if (value.icon === 'check') { %><svg viewBox="0 0 24 24"><path d="M12 3 20 7v5c0 5-3.4 8-8 9-4.6-1-8-4-8-9V7l8-4Z"/><path d="m8 12 2.5 2.5L16 9"/></svg>
-              <% } else { %><svg viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.5 9A7 7 0 0 1 18 6l2 6M4 12l2 6a7 7 0 0 0 12.5-3"/></svg><% } %>
-            </span>
+            <span class="value-index"><%= String(index + 1).padStart(2, '0') %></span>
             <h3><%= value.title %></h3>
             <p><%= value.description %></p>
           </article>
@@ -95,21 +91,45 @@
 
   <section class="section why-choose-section">
     <div class="container">
-      <h2 class="reveal reveal-up">Why Choose Nexus</h2>
-      <% const reasonDescriptions = [
-        'Hands-on drills and realistic workplace scenarios rather than lecture-only sessions.',
-        "On-site walkthroughs tailored to your building's actual layout, exits, and risk profile.",
-        'Programmes customised for your industry, headcount, and operational schedule.',
-        'Building calm, coordinated first-response habits before an actual incident occurs.',
-        'Actionable post-review summaries and debrief notes with clear ownership.',
-        'Ongoing refresher training and periodic drill reviews to keep teams ready.'
+      <header class="why-choose-header reveal reveal-up">
+        <p class="why-choose-eyebrow">PRACTICAL READINESS PARTNER</p>
+        <h2>Why Choose Nexus</h2>
+        <p>We combine hands-on workplace fire safety training, practical first aid readiness, and site-specific consultancy to help Singapore organisations respond calmly and effectively when it matters most.</p>
+      </header>
+      <% const whyChooseItems = [
+        {
+          title: 'Practical Training Approach',
+          description: 'Hands-on drills and realistic workplace scenarios rather than lecture-only sessions.'
+        },
+        {
+          title: 'Site-Based Consultancy',
+          description: "On-site walkthroughs tailored to your building's actual layout, exits, and risk profile."
+        },
+        {
+          title: 'Tailored Solutions',
+          description: 'Programmes customised for your industry, headcount, and operational schedule.'
+        },
+        {
+          title: 'Emergency Readiness Focus',
+          description: 'Building calm, coordinated first-response habits before an actual incident occurs.'
+        },
+        {
+          title: 'Clear Reporting & Follow-Up',
+          description: 'Actionable post-review summaries and debrief notes with clear ownership.'
+        },
+        {
+          title: 'Long-Term Support Mindset',
+          description: 'Ongoing refresher training and periodic drill reviews to keep teams ready.'
+        }
       ]; %>
       <div class="why-choose-grid">
-        <% reasons.forEach((reason, index) => { %>
-          <article class="reveal reveal-stagger">
-            <span><%= String(index + 1).padStart(2, '0') %></span>
-            <h3><%= reason %></h3>
-            <p><%= reasonDescriptions[index] %></p>
+        <% whyChooseItems.forEach((item, index) => { %>
+          <article class="why-choose-card">
+            <span class="why-choose-index"><%= String(index + 1).padStart(2, '0') %></span>
+            <div class="why-choose-copy">
+              <h3><%= item.title %></h3>
+              <p><%= item.description %></p>
+            </div>
           </article>
         <% }) %>
       </div>
